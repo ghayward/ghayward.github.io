@@ -479,5 +479,33 @@
       "end": "2027-04-02",
       "label": "School assessments and spring break"
     }
+  ],
+  "announcements": [
+    {
+      "id": "2026-12-01-keep-improving-your-work",
+      "date": "2026-12-01",
+      "title": "Keep improving your bonus work",
+      "summary": "Stuck on the bonus? Try one small step, ask a specific question, and submit again after you make improvements.",
+      "paragraphs": [
+        "The bonus is a chance to stretch your thinking. If you get stuck, start by writing down what you want to find. Try your idea on a few rows of data, then check whether the result makes sense before using the whole dataset.",
+        "When you ask for help, share the formula you tried, what you expected it to do, and what happened instead. That makes it easier to give you a useful hint.",
+        "You can keep improving your work after you turn it in. If you revise the bonus or another answer after getting help, use the same Google Sheet and submit the Homework 1 Form again. Your latest submission is the version to review. Homework 1 is due Friday, December 4."
+      ],
+      "steps": [
+        "Update your answers in your existing Google Sheet.",
+        "Open the Homework 1 Form and enter your name and the same Sheet link.",
+        "Press Submit and wait for the confirmation page."
+      ],
+      "links": [
+        {
+          "label": "Submit Homework 1",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd20O3CxDQYRJl70sJHncPg-EBKV6_c2c_et69IQ6Du8JgoSw/viewform"
+        },
+        {
+          "label": "Ask a question",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd5oYU9PwcP2zHgxYy0k-j4pDuNn2rBMx5Bqbd4aAuV3suaUQ/viewform"
+        }
+      ]
+    }
   ]
 }

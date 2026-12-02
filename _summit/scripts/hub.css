@@ -26,3 +26,25 @@ nav{flex-wrap:wrap;row-gap:6px}
 .lookup{margin:0 0 6px}
 .lookup h3{margin-top:14px}
 .lookup p{font-size:15px}
+
+/* Announcements sit beside the course heading, then stack on smaller screens. */
+[hidden]{display:none!important}
+.welcome-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);align-items:center;gap:32px}
+.welcome-layout:has(.announcement-preview[hidden]){display:block}
+.welcome-layout .welcome-heading{gap:20px;flex-wrap:wrap}
+.announcement-preview{border-left:3px solid var(--orange);padding:4px 0 4px 24px}
+.announcement-preview h2{font-size:23px;margin-bottom:16px}
+.announcement-preview h3{font-size:20px;margin:8px 0}
+.announcement-preview p{font-size:16px;line-height:1.5;margin:10px 0}
+.announcement-date{display:block;font-size:14px;color:var(--muted)}
+.announcement-preview .announcement-all{display:inline-block;font-size:15px;font-weight:bold;margin-top:8px}
+.announcement-post{max-width:72ch;padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.announcement-post h3{font-size:26px;line-height:1.25;margin:10px 0 18px}
+.announcement-post h3 a{text-decoration:none}
+.announcement-post h3 a:hover{text-decoration:underline}
+.announcement-post p,.announcement-post li{font-size:17px;line-height:1.65}
+.announcement-post li{margin:8px 0}
+.announcement-post ol{padding-left:24px}
+.announcement-post:target{border-top-color:var(--orange)}
+@media(max-width:850px){.welcome-layout{grid-template-columns:1fr;gap:18px}.welcome-layout .welcome-heading{flex-wrap:nowrap}.announcement-preview{padding-left:20px}.announcement-preview p{max-width:60ch}}
+@media(max-width:400px){.welcome-layout .welcome-heading{flex-wrap:wrap}.welcome-links{flex-wrap:wrap}}

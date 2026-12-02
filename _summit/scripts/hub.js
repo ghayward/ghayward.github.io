@@ -24,7 +24,7 @@ document.getElementById('schedule-rows').innerHTML=COURSE.workshops.map(w=>`<tr>
 document.getElementById('resource-list').innerHTML=COURSE.resources.map(r=>`<div class="resource">${link(r.url,r.title)}<p>${esc(r.note)}</p></div>`).join('');
 document.getElementById('data-table').innerHTML=`<thead><tr>${DATA.columns.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${DATA.preview.map(r=>`<tr>${DATA.columns.map(k=>`<td>${esc(r[k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
 // Keep section navigation inside the Apps Script iframe rather than navigating its parent.
-document.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;event.preventDefault();if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+document.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;event.preventDefault();try{history.replaceState(null,'',a.getAttribute('href'));}catch{}if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 
 document.getElementById('syllabus-files').innerHTML=link(COURSE.links.syllabusDoc,'Open the editable Google syllabus','button secondary')+link(COURSE.links.syllabusPdf,'View the syllabus PDF','button secondary');
 document.getElementById('questions-form').innerHTML=link(COURSE.links.questionsForm,'Ask a question or check in','button secondary');
@@ -59,3 +59,20 @@ function renderLookup(){
   document.getElementById('personal-actions')?.insertAdjacentHTML('beforebegin',`<div class="lookup" id="lookup"><h3>Sheet &amp; notebook lookup</h3><p>Can’t find your links? Open the class lookup, find your name, then click your Sheet or your notebook. Sign in with your school Google account. Only our class and our teachers can open it.</p>${link(url,'Open the Sheet & notebook lookup','button')}</div>`);
 }
 renderLookup();
+
+// Public dated posts, newest first. Content is plain text; links use the existing HTTPS guard.
+function renderAnnouncements(){
+  const posts=(COURSE.announcements||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const section=document.getElementById('announcements'),preview=document.getElementById('announcement-preview');
+  if(!posts.length||!section||!preview)return;
+  const dateLabel=post=>`<time class="announcement-date" datetime="${esc(post.date)}">${new Date(post.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</time>`;
+  const anchor=post=>'announcement-'+post.id;
+  document.getElementById('announcement-posts').innerHTML=posts.map(post=>`<article class="announcement-post" id="${esc(anchor(post))}" aria-labelledby="${esc(anchor(post))}-title">${dateLabel(post)}<h3 id="${esc(anchor(post))}-title"><a href="#${esc(anchor(post))}">${esc(post.title)}</a></h3>${post.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${post.steps?.length?`<ol>${post.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>`:''}${post.links?.length?`<div class="action-row">${post.links.map(item=>link(item.url,item.label,'button secondary')).join('')}</div>`:''}</article>`).join('');
+  const latest=posts[0];
+  preview.innerHTML=`<h2 id="announcement-preview-title"><a href="#announcements">Announcements</a></h2>${dateLabel(latest)}<h3><a href="#${esc(anchor(latest))}">${esc(latest.title)}</a></h3><p>${esc(latest.summary)}</p><a class="announcement-all" href="#announcements">Read announcements</a>`;
+  section.hidden=false;preview.hidden=false;
+  document.querySelectorAll('[data-announcements-nav]').forEach(el=>el.hidden=false);
+  // Posts are rendered dynamically, so honor incoming bookmarks after insertion.
+  if(location.hash.startsWith('#announcement'))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+}
+renderAnnouncements();
