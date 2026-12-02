@@ -482,17 +482,20 @@
   ],
   "announcements": [
     {
-      "id": "2026-12-01-keep-improving-your-work",
-      "date": "2026-12-01",
-      "title": "Keep improving your bonus work",
-      "summary": "Stuck on the bonus? Try one small step, ask a specific question, and submit again after you make improvements.",
+      "id": "2026-12-02-homework-1-due-december-4",
+      "date": "2026-12-02",
+      "until": "2026-12-04",
+      "title": "Homework 1 deadline extended to Friday, December 4",
+      "summary": "You have until the end of this week. Already turned it in? You can keep improving your Sheet and submit again.",
       "paragraphs": [
-        "The bonus is a chance to stretch your thinking. If you get stuck, start by writing down what you want to find. Try your idea on a few rows of data, then check whether the result makes sense before using the whole dataset.",
-        "When you ask for help, share the formula you tried, what you expected it to do, and what happened instead. That makes it easier to give you a useful hint.",
-        "You can keep improving your work after you turn it in. If you revise the bonus or another answer after getting help, use the same Google Sheet and submit the Homework 1 Form again. Your latest submission is the version to review. Homework 1 is due Friday, December 4."
+        "Homework 1, the spreadsheet questions, is now due **Friday, December 4**. The old date was November 24.",
+        "**Not turned in yet?** Fill in the yellow cells on the Question 1, Question 2 and Question 3 tabs of your Sheet. Then send the Homework 1 Form by Friday.",
+        "**Already turned in?** Nice work. You can keep improving your Sheet, including the bonus, and send the Form again. We look at your latest submission.",
+        "Stuck on the bonus? There is a step-by-step hint in Questions answered. For anything else, ask your teachers at school or use the question form."
       ],
+      "stepsTitle": "To submit again:",
       "steps": [
-        "Update your answers in your existing Google Sheet.",
+        "Update your answers in the same Google Sheet.",
         "Open the Homework 1 Form and enter your name and the same Sheet link.",
         "Press Submit and wait for the confirmation page."
       ],
@@ -502,8 +505,212 @@
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSd20O3CxDQYRJl70sJHncPg-EBKV6_c2c_et69IQ6Du8JgoSw/viewform"
         },
         {
+          "label": "See the bonus hint",
+          "url": "#qa-bonus-streak-hint"
+        },
+        {
           "label": "Ask a question",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSd5oYU9PwcP2zHgxYy0k-j4pDuNn2rBMx5Bqbd4aAuV3suaUQ/viewform"
+        }
+      ]
+    }
+  ],
+  "qa": [
+    {
+      "id": "bonus-streak-hint",
+      "date": "2026-12-02",
+      "topic": "Homework 1 bonus",
+      "question": "How do I start the bonus question, the longest weight-gain streak?",
+      "intro": [
+        "Many of you asked about the bonus, so here is a hint for everyone. It is a hard question, and it is optional.",
+        "The trick is to stop staring at 2,001 rows. Try your idea on five rows first, where you can check every answer with your own eyes. The five rows below are made up for practice. They are not the real data."
+      ],
+      "steps": [
+        {
+          "title": "Start with five practice rows",
+          "text": [
+            "Look at the weights. On which days did the weight go **up** from the day before?",
+            "Tue is up. Wed is up again. Thu is down. Fri is up. So the longest run of gains here is two in a row, Tue and Wed. That was easy with five rows. The next steps teach the Sheet to do the same thing, so it can do it for 2,001 rows."
+          ],
+          "image": {
+            "src": "qa/streak-1-practice-rows.png",
+            "width": 780,
+            "height": 332,
+            "alt": "A Google Sheet with five practice rows. Column A, day: Mon, Tue, Wed, Thu, Fri. Column B, weight: 185.0, 186.2, 186.8, 185.9, 186.4."
+          }
+        },
+        {
+          "title": "Ask the Sheet: did the weight go up?",
+          "text": [
+            "Add a new column and name it **went up?**. Skip row 2, because the first day has no day before it. In C3, compare that day's weight (B3) with the weight the day before (B2):"
+          ],
+          "formula": "=IF(B3>B2, 1, 0)",
+          "after": [
+            "Read it out loud: if this weight is bigger than the one above it, write 1. If not, write 0."
+          ],
+          "image": {
+            "src": "qa/streak-2-went-up-formula.png",
+            "width": 780,
+            "height": 332,
+            "alt": "Cell C3 while typing the formula =IF(B3>B2, 1, 0). Sheets outlines cells B3 and B2 in the same colors as their names in the formula."
+          }
+        },
+        {
+          "title": "Fill the formula down",
+          "text": [
+            "Press Enter. Then copy the formula down the column: click C3 and drag the small blue dot at its corner down to the last row. If Sheets offers to fill the column for you, click the check mark.",
+            "Now every day with a gain has a 1, and every other day has a 0. A streak is a run of 1s in a row."
+          ],
+          "image": {
+            "src": "qa/streak-3-went-up-filled.png",
+            "width": 780,
+            "height": 332,
+            "alt": "Column C, went up?, now shows 1 for Tue, 1 for Wed, 0 for Thu and 1 for Fri."
+          }
+        },
+        {
+          "title": "Count the 1s in a row",
+          "text": [
+            "Add one more column and name it **streak**. This column keeps a running count. In D3:"
+          ],
+          "formula": "=IF(C3=1, D2+1, 0)",
+          "after": [
+            "Read it out loud: if this day is a gain, take the count from the row above and add 1. If not, start over at 0."
+          ],
+          "image": {
+            "src": "qa/streak-4-count-formula.png",
+            "width": 859,
+            "height": 332,
+            "alt": "Cell D3 while typing the formula =IF(C3=1, D2+1, 0). Sheets outlines cells C3 and D2 in matching colors."
+          }
+        },
+        {
+          "title": "Watch the count grow, then start over",
+          "text": [
+            "Fill that formula down too. Tue is a gain, so the count is 1. Wed is another gain: 1 + 1 = 2. Thu went down, so the count starts over at 0. Fri starts a new streak at 1."
+          ],
+          "image": {
+            "src": "qa/streak-5-count-filled.png",
+            "width": 859,
+            "height": 332,
+            "alt": "Column D, streak, shows 1 for Tue, 2 for Wed, 0 for Thu and 1 for Fri. Cell D4, the 2, is selected."
+          }
+        }
+      ],
+      "outro": [
+        "**Now try it on the real data.** In your own Sheet, the weights are also in column B of the mr_hayward_weight tab. Columns C, D and E are already used, so put your two new columns in the first empty ones, F and G, and change the formulas to match.",
+        "Then answer one more question yourself: which function finds the biggest number in a column? You used it in Question 2. Point it at your streak column.",
+        "**Decide what a streak means.** In the practice rows the weight went up two times in a row. Is that a 2-day streak, or 3 days because it started on Mon? What if the weight stays the same? More than one way of counting can be right. Type your number in the first yellow cell on the Bonus tab, and explain your rule in the box below it.",
+        "Spend no more than 20 minutes. If you get stuck, tell us the formula you tried, what you expected, and what happened instead. Then send the Homework 1 Form again so we see your latest work."
+      ],
+      "links": [
+        {
+          "label": "Open my Sheet",
+          "url": "#my-work"
+        },
+        {
+          "label": "Submit Homework 1",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd20O3CxDQYRJl70sJHncPg-EBKV6_c2c_et69IQ6Du8JgoSw/viewform"
+        },
+        {
+          "label": "Ask a question",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd5oYU9PwcP2zHgxYy0k-j4pDuNn2rBMx5Bqbd4aAuV3suaUQ/viewform"
+        }
+      ]
+    },
+    {
+      "id": "what-is-vlookup",
+      "date": "2026-12-02",
+      "topic": "Homework 1 bonus 2",
+      "question": "What is VLOOKUP, and how do I use it?",
+      "intro": [
+        "VLOOKUP means vertical lookup. It looks down the first column of a table until it finds what you asked for. Then it brings back something from the same row.",
+        "Think of a snack bar menu. You find Pretzel in the list, then read across to its price. VLOOKUP does that for you. The snack prices below are made up for practice."
+      ],
+      "steps": [
+        {
+          "title": "Start with a small table",
+          "text": [
+            "Rows 1 to 6 are the lookup table: each snack and its price. Under it, A9 holds the snack we want. The yellow cell, B9, is where the price should appear."
+          ],
+          "image": {
+            "src": "qa/vlookup-1-table.png",
+            "width": 679,
+            "height": 445,
+            "alt": "A Google Sheet with a table of snacks and prices in A1 to B6: Apple $0.75, Chips $1.25, Cookie $1.00, Pretzel $1.50, Water $2.00. Row 8 has the labels I want and it costs. A9 says Pretzel and B9 is an empty yellow cell."
+          }
+        },
+        {
+          "title": "Type the VLOOKUP formula",
+          "text": [
+            "Click the yellow cell and type:"
+          ],
+          "formula": "=VLOOKUP(A9, A2:B6, 2, FALSE)",
+          "list": [
+            "`A9` is what to look for: the word Pretzel.",
+            "`A2:B6` is the table to search. VLOOKUP always searches the **first** column of this range.",
+            "`2` means bring back the 2nd column of the table, the price.",
+            "`FALSE` means exact match only. Use FALSE whenever you look up a word."
+          ],
+          "after": [
+            "As you type, Sheets outlines each cell or range in the same color as its name in the formula. Use the colors to check you picked the right cells."
+          ],
+          "image": {
+            "src": "qa/vlookup-2-formula.png",
+            "width": 679,
+            "height": 445,
+            "alt": "Cell B9 while typing the formula =VLOOKUP(A9, A2:B6, 2, FALSE). Sheets outlines A9 in orange and the table A2 to B6 in purple, matching the formula."
+          }
+        },
+        {
+          "title": "Press Enter",
+          "text": [
+            "VLOOKUP found Pretzel in row 5 and brought back its price, $1.50."
+          ],
+          "image": {
+            "src": "qa/vlookup-3-result.png",
+            "width": 679,
+            "height": 445,
+            "alt": "Cell B9 now shows $1.50, the price of a Pretzel."
+          }
+        },
+        {
+          "title": "Change the word, and the answer changes",
+          "text": [
+            "Type Water in A9. You do not touch the formula. It looks up the new word by itself. That is why a lookup beats typing the price yourself."
+          ],
+          "image": {
+            "src": "qa/vlookup-4-change-word.png",
+            "width": 679,
+            "height": 445,
+            "alt": "A9 now says Water, and B9 shows $2.00 without any change to the formula."
+          }
+        },
+        {
+          "title": "What #N/A means",
+          "text": [
+            "#N/A means \"I could not find that.\" Here A9 says Pretzels, but the table says Pretzel. Check your spelling, look for extra spaces, and make sure your table range covers every row."
+          ],
+          "image": {
+            "src": "qa/vlookup-5-not-found.png",
+            "width": 679,
+            "height": 445,
+            "alt": "A9 says Pretzels with an s, which is not in the table, so B9 shows the error #N/A."
+          }
+        }
+      ],
+      "outro": [
+        "**Using it for Bonus 2.** Add a new tab to your Sheet. Build a small table with one row for each day of the week and that day's average weight. Then type a day in one cell and use VLOOKUP to bring back its average. The full instructions are under Bonus 2 in the Homework 1 lesson.",
+        "Like the first bonus, this one is optional."
+      ],
+      "links": [
+        {
+          "label": "Go to the Homework 1 lesson",
+          "url": "#lesson-A01"
+        },
+        {
+          "label": "Open my Sheet",
+          "url": "#my-work"
         }
       ]
     }

@@ -27,24 +27,58 @@ nav{flex-wrap:wrap;row-gap:6px}
 .lookup h3{margin-top:14px}
 .lookup p{font-size:15px}
 
-/* Announcements sit beside the course heading, then stack on smaller screens. */
+/* Announcements: the newest post is a banner a visitor can dismiss; every post is listed in its own section. */
 [hidden]{display:none!important}
-.welcome-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);align-items:center;gap:32px}
-.welcome-layout:has(.announcement-preview[hidden]){display:block}
-.welcome-layout .welcome-heading{gap:20px;flex-wrap:wrap}
-.announcement-preview{border-left:3px solid var(--orange);padding:4px 0 4px 24px}
-.announcement-preview h2{font-size:23px;margin-bottom:16px}
-.announcement-preview h3{font-size:20px;margin:8px 0}
-.announcement-preview p{font-size:16px;line-height:1.5;margin:10px 0}
-.announcement-date{display:block;font-size:14px;color:var(--muted)}
-.announcement-preview .announcement-all{display:inline-block;font-size:15px;font-weight:bold;margin-top:8px}
-.announcement-post{max-width:72ch;padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
-.announcement-post h3{font-size:26px;line-height:1.25;margin:10px 0 18px}
-.announcement-post h3 a{text-decoration:none}
+.announcement-banner{position:relative;margin:26px 0 0;padding:15px 58px 16px 20px;background:#fff7ee;border:1px solid #f0d6bf;border-left:4px solid var(--orange);border-radius:8px}
+.announcement-banner p{margin:0;max-width:none}
+.banner-kicker{font-size:12px;font-weight:bold;letter-spacing:.07em;text-transform:uppercase;color:#964210}
+.announcement-banner .banner-title{font-size:19px;font-weight:bold;line-height:1.3;margin:3px 0 4px}
+.banner-summary{font-size:15px;line-height:1.5}
+.banner-summary a{font-weight:bold;white-space:nowrap;margin-left:4px}
+.banner-close{position:absolute;top:8px;right:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink)}
+.banner-close:hover{background:#f6e2cf}
+.banner-close svg{width:15px;height:15px}
+.announcement-banner:not([hidden])+.welcome{padding-top:34px}
+.announcement-post{max-width:72ch;padding:24px 0 6px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.announcement-post:first-child{border-top:0;padding-top:0}
+.post-date{display:block;font-size:13px;color:var(--muted)}
+.announcement-post h3{font-size:22px;line-height:1.3;margin:4px 0 12px}
+.announcement-post h3 a{color:var(--ink);text-decoration:none}
 .announcement-post h3 a:hover{text-decoration:underline}
-.announcement-post p,.announcement-post li{font-size:17px;line-height:1.65}
-.announcement-post li{margin:8px 0}
-.announcement-post ol{padding-left:24px}
-.announcement-post:target{border-top-color:var(--orange)}
-@media(max-width:850px){.welcome-layout{grid-template-columns:1fr;gap:18px}.welcome-layout .welcome-heading{flex-wrap:nowrap}.announcement-preview{padding-left:20px}.announcement-preview p{max-width:60ch}}
-@media(max-width:400px){.welcome-layout .welcome-heading{flex-wrap:wrap}.welcome-links{flex-wrap:wrap}}
+.announcement-post ol{padding-left:22px;margin:6px 0 12px}
+.announcement-post li{margin:6px 0}
+.announcement-post .steps-title{font-weight:bold;margin-bottom:0}
+.announcement-post:target h3 a{text-decoration:underline;text-decoration-color:var(--orange)}
+
+/* Questions answered: one fold-out per question, with numbered steps, a formula bar and spreadsheet pictures. */
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#eef3f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+.qa-item{border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.qa-item:first-child{border-top:1px solid var(--line)}
+.qa-item>summary{list-style:none;display:flex;align-items:center;gap:18px;padding:19px 14px 19px 0}
+.qa-item>summary::-webkit-details-marker{display:none}
+.qa-item>summary:after{content:'+';font-size:26px;color:var(--navy);margin-left:auto}
+.qa-item[open]>summary:after{content:'\2212'}
+.qa-mark{width:37px;height:37px;border:1px solid #efc9a8;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;font-weight:bold;color:#964210;background:#fff4e8}
+.qa-item[open] .qa-mark{background:#b8541a;border-color:#b8541a;color:#fff}
+.qa-question{font-size:20px;font-weight:bold;line-height:1.35}
+.qa-body{margin-left:55px;padding:0 0 34px;max-width:700px}
+.qa-body>p:first-child{margin-top:0}
+.qa-step{margin:34px 0 0}
+.qa-step h3{display:flex;align-items:flex-start;gap:12px;font-size:19px;line-height:1.35;margin:0 0 8px}
+.step-n{flex:0 0 27px;height:27px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
+.qa-step>:not(h3){margin-left:39px}
+.formula{display:flex;align-items:center;gap:12px;width:fit-content;max-width:calc(100% - 39px);margin:14px 0;padding:9px 16px 9px 12px;background:#f8fafd;border:1px solid #cfd8e4;border-radius:6px;overflow-x:auto}
+.formula span{font:italic 15px Georgia,'Times New Roman',serif;color:#5f6b7a}
+.formula code{background:none;padding:0;font-size:16px}
+.parts{padding-left:20px;margin:12px 0}
+.parts li{margin:7px 0}
+.sheet-shot{margin-top:18px;margin-bottom:0;margin-right:0}
+.sheet-shot img{display:block;width:100%;height:auto;border:1px solid #c5d0de;border-radius:6px;box-shadow:0 3px 14px rgba(21,61,122,.12)}
+.sheet-shot figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.qa-outro{margin:38px 0 0;padding:2px 0 2px 20px;border-left:3px solid var(--orange)}
+.qa-outro p:first-child{margin-top:4px}
+.qa-body>.action-row{margin-bottom:0}
+@media(max-width:650px){.announcement-banner{margin-top:20px;padding-left:16px}.announcement-banner .banner-title{font-size:18px}.announcement-banner:not([hidden])+.welcome{padding-top:26px}.qa-item>summary{gap:12px}.qa-mark{width:32px;height:32px;font-size:15px}.qa-question{font-size:18px}.qa-body{margin-left:0}.qa-step>:not(h3){margin-left:0}.formula{max-width:100%}.formula code{font-size:15px}.announcement-post h3{font-size:20px}}
+.sheet-shot a{display:block}
+@media(max-width:420px){.welcome-heading h1{font-size:26px}.teacher-profile{flex-basis:84px}.teacher-photo{width:84px}}
+@media print{.announcement-banner{display:none}}

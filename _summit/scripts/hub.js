@@ -60,19 +60,48 @@ function renderLookup(){
 }
 renderLookup();
 
-// Public dated posts, newest first. Content is plain text; links use the existing HTTPS guard.
+// Announcements and Questions answered. Both come from course.json and are public, so they never name a student.
+// Text is plain: it is escaped first, then `code` and **bold** are the only marks turned into tags.
+const rich=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const paras=list=>(list||[]).map(p=>`<p>${rich(p)}</p>`).join('');
+const longDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const byNewest=list=>(list||[]).filter(x=>x&&/^[a-z0-9-]+$/.test(x.id||'')&&/^\d{4}-\d\d-\d\d$/.test(x.date||'')).sort((a,b)=>b.date.localeCompare(a.date));
+function todayISO(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:COURSE.timezone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch{return new Date().toISOString().slice(0,10);}}
+// A post link is either an https address or a jump to a place on this page ("#qa-some-id").
+const postLinks=links=>links?.length?`<div class="action-row">${links.map((item,i)=>/^#[\w-]+$/.test(item.url)?`<a class="button${i?' secondary':''}" href="${esc(item.url)}">${esc(item.label)}</a>`:link(item.url,item.label,'button'+(i?' secondary':''))).join('')}</div>`:'';
+
+// The newest post also shows as a banner above the heading until the visitor closes it with the X.
+// Closing is remembered in this browser for that post only, so the next post shows again. Optional "until": "YYYY-MM-DD" retires the banner after that day.
 function renderAnnouncements(){
-  const posts=(COURSE.announcements||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
-  const section=document.getElementById('announcements'),preview=document.getElementById('announcement-preview');
-  if(!posts.length||!section||!preview)return;
-  const dateLabel=post=>`<time class="announcement-date" datetime="${esc(post.date)}">${new Date(post.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</time>`;
+  const posts=byNewest(COURSE.announcements),section=document.getElementById('announcements');
+  if(!posts.length||!section)return;
   const anchor=post=>'announcement-'+post.id;
-  document.getElementById('announcement-posts').innerHTML=posts.map(post=>`<article class="announcement-post" id="${esc(anchor(post))}" aria-labelledby="${esc(anchor(post))}-title">${dateLabel(post)}<h3 id="${esc(anchor(post))}-title"><a href="#${esc(anchor(post))}">${esc(post.title)}</a></h3>${post.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${post.steps?.length?`<ol>${post.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>`:''}${post.links?.length?`<div class="action-row">${post.links.map(item=>link(item.url,item.label,'button secondary')).join('')}</div>`:''}</article>`).join('');
-  const latest=posts[0];
-  preview.innerHTML=`<h2 id="announcement-preview-title"><a href="#announcements">Announcements</a></h2>${dateLabel(latest)}<h3><a href="#${esc(anchor(latest))}">${esc(latest.title)}</a></h3><p>${esc(latest.summary)}</p><a class="announcement-all" href="#announcements">Read announcements</a>`;
-  section.hidden=false;preview.hidden=false;
+  document.getElementById('announcement-posts').innerHTML=posts.map(post=>`<article class="announcement-post" id="${anchor(post)}" aria-labelledby="${anchor(post)}-title"><time class="post-date" datetime="${post.date}">${longDate(post.date)}</time><h3 id="${anchor(post)}-title"><a href="#${anchor(post)}">${esc(post.title)}</a></h3>${paras(post.paragraphs)}${post.steps?.length?`${post.stepsTitle?`<p class="steps-title">${esc(post.stepsTitle)}</p>`:''}<ol>${post.steps.map(step=>`<li>${rich(step)}</li>`).join('')}</ol>`:''}${postLinks(post.links)}</article>`).join('');
+  section.hidden=false;
   document.querySelectorAll('[data-announcements-nav]').forEach(el=>el.hidden=false);
-  // Posts are rendered dynamically, so honor incoming bookmarks after insertion.
-  if(location.hash.startsWith('#announcement'))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  const latest=posts[0],banner=document.getElementById('announcement-banner'),key='north-star-summit-2026-27-announcement-closed';
+  let closed='';try{closed=localStorage.getItem(key)||'';}catch{}
+  if(!banner||closed===latest.id||(latest.until&&todayISO()>latest.until))return;
+  banner.innerHTML=`<p class="banner-kicker">Latest announcement · <time datetime="${latest.date}">${fmt(latest.date)}</time></p><p class="banner-title">${esc(latest.title)}</p><p class="banner-summary">${rich(latest.summary||'')} <a href="#${anchor(latest)}">Read more</a></p><button type="button" class="banner-close" aria-label="Close this announcement"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+  banner.hidden=false;
+  banner.querySelector('.banner-close').addEventListener('click',()=>{banner.hidden=true;try{localStorage.setItem(key,latest.id);}catch{}});
 }
 renderAnnouncements();
+
+// Questions answered. Each entry: id, date, question, optional topic, intro[], steps[], outro[], links[].
+// A step has a title and any of: text[], formula, list[], after[], image {src,width,height,alt,caption}.
+// Pictures live in site/assets/ (program or school) and are published next to the page; scale keeps different screenshots the same visual size.
+function renderQA(){
+  const items=byNewest(COURSE.qa),section=document.getElementById('qa');
+  if(!items.length||!section)return;
+  const base=window.ASSET_BASE||'assets/',scale=.76;
+  const picture=im=>im&&/^[\w-]+(\/[\w-]+)*\.(png|jpg|webp)$/.test(im.src||'')?`<figure class="sheet-shot" style="max-width:${Math.round(im.width*scale)}px"><a href="${esc(base+im.src)}" target="_blank" rel="noopener" title="Open this picture full size"><img src="${esc(base+im.src)}" width="${Number(im.width)}" height="${Number(im.height)}" alt="${esc(im.alt)}" loading="lazy"></a>${im.caption?`<figcaption>${rich(im.caption)}</figcaption>`:''}</figure>`:'';
+  const step=(s,i)=>`<div class="qa-step"><h3><span class="step-n" aria-hidden="true">${i+1}</span><span><span class="sr-only">Step ${i+1}: </span>${esc(s.title)}</span></h3>${paras(s.text)}${s.formula?`<div class="formula"><span aria-hidden="true">fx</span><code>${esc(s.formula)}</code></div>`:''}${s.list?.length?`<ul class="parts">${s.list.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>`:''}${paras(s.after)}${picture(s.image)}</div>`;
+  document.getElementById('qa-list').innerHTML=items.map(q=>`<details class="qa-item" id="qa-${q.id}"><summary><span class="qa-mark" aria-hidden="true">Q</span><span class="qa-question">${esc(q.question)}<span class="lesson-meta">Answered ${longDate(q.date)}${q.topic?' · '+esc(q.topic):''}</span></span></summary><div class="qa-body">${paras(q.intro)}${(q.steps||[]).map(step).join('')}${q.outro?.length?`<div class="qa-outro">${paras(q.outro)}</div>`:''}${postLinks(q.links)}</div></details>`).join('');
+  section.hidden=false;
+  document.querySelectorAll('[data-qa-nav]').forEach(el=>el.hidden=false);
+}
+renderQA();
+
+// Posts, answers and lessons are drawn by script, so honor an incoming bookmark once they exist (and unfold it).
+(()=>{let target=null;try{target=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{}if(!target)return;if(target.tagName==='DETAILS')target.open=true;const go=()=>target.scrollIntoView({behavior:'instant',block:'start'});go();addEventListener('load',go,{once:true});})();
