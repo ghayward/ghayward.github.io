@@ -2,7 +2,8 @@
 (function () {
   'use strict';
 
-  var pages = { '/': 'home', '/index.html': 'home', '/projects.html': 'projects', '/resume.html': 'resume' };
+  var pages = { '/': 'home', '/index.html': 'home', '/projects.html': 'projects', '/resume.html': 'resume',
+                '/mentor': 'mentor', '/mentor.html': 'mentor' };
   var page = pages[window.location.pathname];
   if (!page || !/^https?:$/.test(window.location.protocol) ||
       !/^(www\.)?haywarddatascience\.com$/.test(window.location.hostname)) return;
@@ -58,10 +59,17 @@
       if (event.type === 'auxclick' && event.button !== 1) return;
       var anchor = event.target.closest('a[href]');
       if (!anchor) return;
+      var item = anchor.getAttribute('data-hds-item');
+      if (item) {
+        var area = anchor.closest('[data-hds-placement]');
+        track(anchor.getAttribute('data-hds-event') || 'Portfolio Item Clicked', item,
+              anchor.closest('nav') ? 'navigation' : (area ? area.getAttribute('data-hds-placement') : 'page'));
+        return;
+      }
       var url = new URL(anchor.href);
       if (url.hostname !== 'go.haywarddatascience.com') return;
       var link = links[url.pathname];
-      if (link) track(link[0], link[1], anchor.closest('nav') ? 'navigation' : 'project_list');
+      if (link) track(link[0], link[1], anchor.closest('nav') ? 'navigation' : (page === 'mentor' ? 'mentor_page' : 'project_list'));
     } catch (error) { /* Leave normal navigation alone, including when blocked. */ }
   }
 
