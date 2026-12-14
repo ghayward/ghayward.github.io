@@ -52,7 +52,8 @@
     .cid-rzuTPcfRXF.mentor-page { padding-top: 110px; }
     @media (min-width: 768px) and (max-width: 1250px) { .cid-rzuTPcfRXF.mentor-page { padding-top: 150px; } }
     .mentor-page .mentor-title { font-size: 2.4rem; margin-bottom: .6rem; color: #232323; }
-    .mentor-page .mentor-lede { color: #232323; margin: 0; max-width: 46rem; }
+    .mentor-page .mentor-lede { color: #232323; margin: 0; }
+    .mentor-page .mentor-lede a { text-decoration: underline; text-underline-offset: .15em; }
     .mentor-page .col-heading { font-family: 'Special Elite', monospace; font-size: 1.7rem; margin: 0; padding: 1.2rem 0 1rem; color: #232323; }
     .mentor-page .mentor-col { margin-bottom: 2rem; }
     .mentor-page .quote { margin: 0; padding: 1.6rem 0; border-top: 1px solid #efefef; }
@@ -73,7 +74,7 @@
     .mentor-page .teacher-photo img { position: absolute; width: 400%; max-width: none; height: auto; left: -27%; top: -92%; }
     .mentor-page .mentor-cta { margin: 0; font-size: 1.25rem; }
     .mentor-page .mentor-cta a { text-decoration: underline; text-underline-offset: .15em; }
-    .mentor-page { --tint-a: .22; --ink-blue: #0b566f; }
+    .mentor-page { --tint-a: .176; --ink-blue: #0b566f; }
     .mentor-page .quote:first-of-type blockquote { font-size: 1.1rem; }
     .mentor-page .quote:focus { outline: none; }
     @media (min-width: 992px) { .mentor-page [data-hds-placement="testimonials"] { padding-right: 2.5rem; } }
@@ -83,7 +84,8 @@
     .cid-rzuTPcfRXF.mentor-page .case-card h4 { width: auto; flex: 1 1 auto; line-height: 1.25; }
     .mentor-page .case-card .cost { color: var(--ink-blue); line-height: 1; flex: 0 0 auto; }
     .mentor-page .case-card .case-links { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(35,35,35,.14); }
-    .mentor-page .case-card .case-links i { color: var(--ink-blue); }
+    .mentor-page .case-card .case-links li { padding-left: 2.5rem; }
+    .mentor-page .case-card .case-links i { color: #fff; background: var(--ink-blue); width: 1.75rem; height: 1.75rem; line-height: 1.75rem; border-radius: 50%; font-size: .8rem; top: .05em; }
     .mentor-page .case-card a { color: var(--ink-blue); text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
     .mentor-page .case-card a:hover { color: #232323; }
     .mentor-page .case-card a:focus-visible, .mentor-page .quotes-toggle:focus-visible { outline: 2px solid #232323; outline-offset: 3px; border-radius: 3px; }
@@ -117,7 +119,6 @@
     }
     @media (max-width: 575px) {
       .mentor-page .teacher-photo { width: 72px; height: 72px; margin: .2rem 0 .4rem .9rem; shape-outside: circle(50%); }
-      .mentor-page .case-links li { padding-left: 1.8rem; }
     }
   </style>
 </head>
@@ -219,7 +220,7 @@
         <div class="row">
             <div class="title pb-4 col-12">
                 <h1 class="mentor-title mbr-fonts-style display-2">Mentorship &amp; Case Studies</h1>
-                <p class="mentor-lede mbr-fonts-style display-5">I teach, mentor, and consult. Here is what the people I've helped say, and three stories of the work.</p>
+                <p class="mentor-lede mbr-fonts-style display-5">I teach, mentor, and consult. If you need some help, <a href="https://go.haywarddatascience.com/contact" target="_blank" rel="noopener">contact me via this form</a>.</p>
             </div>
 
             <!-- LEFT: quotes -->
@@ -345,12 +346,6 @@
                                 <li><i class="fa-solid fa-envelope-open-text"></i><a href="assets/files/public/headsup/Hayward%20Data%20Science%20-%20Client%20Recommendation.pdf" target="_blank" rel="noopener" data-hds-item="mentor_headsup_letter">Read the Head of Data Science's recommendation letter</a></li>
                             </ul>
                         </div>
-                    </div>
-                </div>
-
-                <div class="card-wrapper cta-wrap">
-                    <div class="card-box">
-                        <p class="mbr-text mbr-fonts-style display-5 mentor-cta">Want help like this? <a href="https://go.haywarddatascience.com/contact" target="_blank">Say hi.</a></p>
                     </div>
                 </div>
             </div>
