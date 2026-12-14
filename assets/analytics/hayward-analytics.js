@@ -82,6 +82,7 @@
   try {
     document.addEventListener('click', onClick);
     document.addEventListener('auxclick', onClick);
+    window.hdsTrack = track;
     track('Page Viewed');
     var sdk = document.createElement('script');
     sdk.async = true;

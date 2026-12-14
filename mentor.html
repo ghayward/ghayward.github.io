@@ -53,12 +53,12 @@
     @media (min-width: 768px) and (max-width: 1250px) { .cid-rzuTPcfRXF.mentor-page { padding-top: 150px; } }
     .mentor-page .mentor-title { font-size: 2.4rem; margin-bottom: .6rem; color: #232323; }
     .mentor-page .mentor-lede { color: #232323; margin: 0; max-width: 46rem; }
-    .mentor-page .col-heading { font-family: 'Special Elite', display; font-size: 1.7rem; margin: 0; padding: 1.2rem 1rem; color: #232323; }
+    .mentor-page .col-heading { font-family: 'Special Elite', monospace; font-size: 1.7rem; margin: 0; padding: 1.2rem 0 1rem; color: #232323; }
     .mentor-page .mentor-col { margin-bottom: 2rem; }
-    .mentor-page .quote { margin: 0; padding: 1.6rem 1rem; border-top: 1px solid #efefef; }
+    .mentor-page .quote { margin: 0; padding: 1.6rem 0; border-top: 1px solid #efefef; }
     .mentor-page .quote blockquote { margin: 0; color: #232323; line-height: 1.65; }
-    .mentor-page .quote figcaption { font-family: 'Special Elite', display; font-size: 1.15rem; margin-top: .8rem; color: #232323; }
-    .mentor-page .quote figcaption:before { content: "\2014\00a0"; }
+    .mentor-page .quote figcaption { font-family: 'Special Elite', monospace; font-size: 1rem; letter-spacing: .02em; margin-top: .7rem; color: #232323; }
+    .mentor-page .quote figcaption:before { content: "\2014\00a0"; color: #149dcc; }
     .mentor-page .card-wrapper .card-box { padding: 1.6rem 1rem 2rem; }
     .mentor-page .card-wrapper .card-box .top-line { align-items: flex-start; }
     .mentor-page .card-wrapper .card-box .bottom-line.case-body { width: 100%; }
@@ -71,12 +71,48 @@
     .mentor-page .case-links a { font-weight: 600; }
     .mentor-page .teacher-photo { float: right; position: relative; width: 116px; height: 116px; margin: 0 0 .8rem 1.2rem; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 4px #efefef; }
     .mentor-page .teacher-photo img { position: absolute; width: 400%; max-width: none; height: auto; left: -27%; top: -92%; }
-    .mentor-page .mentor-cta { margin: 0; }
+    .mentor-page .mentor-cta { margin: 0; font-size: 1.25rem; }
+    .mentor-page .mentor-cta a { text-decoration: underline; text-underline-offset: .15em; }
+    .mentor-page { --tint-a: .22; --ink-blue: #0b566f; }
+    .mentor-page .quote:first-of-type blockquote { font-size: 1.1rem; }
+    .mentor-page .quote:focus { outline: none; }
+    @media (min-width: 992px) { .mentor-page [data-hds-placement="testimonials"] { padding-right: 2.5rem; } }
+    .cid-rzuTPcfRXF.mentor-page .case-card { background: rgba(20,157,204,var(--tint-a)); border: 0; border-radius: 14px; box-shadow: none; margin: 0 0 1.25rem; }
+    .cid-rzuTPcfRXF.mentor-page .case-card .card-box { padding: 1.6rem 1.6rem 1.7rem; }
+    .mentor-page .case-card .top-line { align-items: flex-start; gap: 1rem; padding-bottom: .9rem !important; }
+    .cid-rzuTPcfRXF.mentor-page .case-card h4 { width: auto; flex: 1 1 auto; line-height: 1.25; }
+    .mentor-page .case-card .cost { color: var(--ink-blue); line-height: 1; flex: 0 0 auto; }
+    .mentor-page .case-card .case-links { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(35,35,35,.14); }
+    .mentor-page .case-card .case-links i { color: var(--ink-blue); }
+    .mentor-page .case-card a { color: var(--ink-blue); text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+    .mentor-page .case-card a:hover { color: #232323; }
+    .mentor-page .case-card a:focus-visible, .mentor-page .quotes-toggle:focus-visible { outline: 2px solid #232323; outline-offset: 3px; border-radius: 3px; }
+    .mentor-page .case-card .teacher-photo { box-shadow: 0 0 0 4px rgba(255,255,255,.75); }
+    .cid-rzuTPcfRXF.mentor-page .cta-wrap { border-top: 0; }
+    .mentor-page .cta-wrap .card-box { padding: .6rem 0 0; }
+    .mentor-page .quote[hidden], .mentor-page .quotes-toggle[hidden] { display: none; }
+    .mentor-page .quotes-toggle { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid #efefef; padding: 1.1rem 0; cursor: pointer; font-family: 'Special Elite', monospace; font-size: 1.15rem; line-height: 1.2; color: #232323; }
+    .mentor-page .quotes-toggle .qt-sign { display: inline-block; width: 1.4rem; color: #149dcc; }
+    .mentor-page .quotes-toggle .qt-label { border-bottom: 1px solid #149dcc; padding-bottom: 1px; }
+    .mentor-page .quotes-toggle:hover .qt-label { color: #0b566f; border-bottom-color: #0b566f; }
+    .mentor-page .quote.is-revealed { animation: qfade .25s ease-out; }
+    @keyframes qfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .mentor-page .quote.is-revealed { animation: none; } }
+    @media (max-width: 991px) { .mentor-page .mentor-col { margin-bottom: 1.25rem; } }
     @media (max-width: 767px) {
       .mentor-page .mentor-title { font-size: 1.9rem; }
       .mentor-page .card-wrapper .card-box .bottom-line p { text-align: left !important; margin: 0 !important; }
       .mentor-page .card-wrapper .card-box .bottom-line.case-body p + p { margin-top: .8rem !important; }
       .mentor-page .teacher-photo { width: 88px; height: 88px; }
+      .cid-rzuTPcfRXF.mentor-page .case-card { border-radius: 12px; margin-bottom: 1rem; }
+      .cid-rzuTPcfRXF.mentor-page .case-card .card-box { padding: 1.25rem 1.1rem 1.35rem; }
+      .mentor-page .case-card h4 { font-size: 1.25rem; }
+      .mentor-page .case-card .cost { font-size: 2rem; }
+      .mentor-page .col-heading { font-size: 1.45rem; }
+    }
+    @media (max-width: 575px) {
+      .mentor-page .teacher-photo { width: 72px; height: 72px; margin: .2rem 0 .4rem .9rem; shape-outside: circle(50%); }
+      .mentor-page .case-links li { padding-left: 1.8rem; }
     }
   </style>
 </head>
@@ -100,7 +136,7 @@
             <div class="navbar-brand">
                 <span class="navbar-logo">
                     <a href="index.html">
-                         <img src="assets/images/hayward-logo-nobackground-gradientfade-198x198.png" alt="Mobirise" title="" style="height: 3.8rem;">
+                         <img src="assets/images/hayward-logo-nobackground-gradientfade-198x198.png" alt="Hayward Data Science" title="" style="height: 3.8rem;">
                     </a>
                 </span>
 
@@ -191,6 +227,11 @@
                 </figure>
 
                 <figure class="quote">
+                    <blockquote class="mbr-fonts-style display-7">&ldquo;I had my interview today. It went really well&hellip; Thank you for your time last week. It was very helpful again.&rdquo;</blockquote>
+                    <figcaption>Oseroke I.</figcaption>
+                </figure>
+
+                <figure class="quote">
                     <blockquote class="mbr-fonts-style display-7">&ldquo;I really wanted to say thank you because your openness to helping not only made me better but also from a black perspective in this space, it was essential for me to keep pushing.&rdquo;</blockquote>
                     <figcaption>Justin O.</figcaption>
                 </figure>
@@ -201,23 +242,13 @@
                 </figure>
 
                 <figure class="quote">
-                    <blockquote class="mbr-fonts-style display-7">&ldquo;Thank you very much my dear brother. You&rsquo;re doing God&rsquo;s work. Can&rsquo;t thank you enough.&rdquo;</blockquote>
-                    <figcaption>Dixon D.</figcaption>
-                </figure>
-
-                <figure class="quote">
-                    <blockquote class="mbr-fonts-style display-7">&ldquo;Thank you so very much George, this is incredibly helpful and inspiring! Very much appreciate the help&hellip;&rdquo;</blockquote>
-                    <figcaption>Miguel M.</figcaption>
-                </figure>
-
-                <figure class="quote">
-                    <blockquote class="mbr-fonts-style display-7">&ldquo;I had my interview today. It went really well&hellip; Thank you for your time last week. It was very helpful again.&rdquo;</blockquote>
-                    <figcaption>Oseroke I.</figcaption>
-                </figure>
-
-                <figure class="quote">
                     <blockquote class="mbr-fonts-style display-7">&ldquo;Really wanted to thank you again for going overtime with me today. It was great talking data with you and I genuinely found it helpful!&rdquo;</blockquote>
                     <figcaption>Ian N.</figcaption>
+                </figure>
+
+                <figure class="quote">
+                    <blockquote class="mbr-fonts-style display-7">&ldquo;As the Head of Data Science at HeadsUp, I worked closely with George in his capacity as a consultant via Hayward Data Science on several projects&hellip; George used and extended our machine learning systems to implement solutions for clients, writing complex SQL and Python to get the job done. We also worked together as Data Scientists at Meta for two years&hellip; In addition to his technical skills, George brings several other essential qualities to the table. He is incredibly detail-oriented, ensuring that every project he works on is completed to the highest standards. He is an excellent communicator and collaborator, always willing to share his ideas and work with others to achieve a common goal. He is also highly reliable and always meets his deadlines or gives transparent &amp; early updates if they will not be met. I would also like to highlight George&rsquo;s integrity. He has an iron commitment to honesty and transparency. I trust him deeply&hellip;&rdquo;</blockquote>
+                    <figcaption>Ross B.</figcaption>
                 </figure>
 
                 <figure class="quote">
@@ -226,8 +257,18 @@
                 </figure>
 
                 <figure class="quote">
+                    <blockquote class="mbr-fonts-style display-7">&ldquo;Thank you so very much George, this is incredibly helpful and inspiring! Very much appreciate the help&hellip;&rdquo;</blockquote>
+                    <figcaption>Miguel M.</figcaption>
+                </figure>
+
+                <figure class="quote">
                     <blockquote class="mbr-fonts-style display-7">&ldquo;George created a wiki for data scientists for writing a Python script and running it automatically out of fbcode. It&rsquo;s almost unheard of to have a data scientist create visibility in to what has historically been a laborious engineering exercise. He came up with a clearly defined 19 step process for this that unblocks data scientists across the company and allows them to move faster and do more. His work gained a ton of visibility and has since garnered engineering support to turn those 19 steps into a single button to automate this whole process. This is next level, company wide impact that wouldn&rsquo;t have been accomplished without George&rsquo;s foresight and initiative. This should pay dividends for years to come, and shows a tremendous amount of influence getting further buy-in from the engineering community.&rdquo;</blockquote>
                     <figcaption>Chris C.</figcaption>
+                </figure>
+
+                <figure class="quote">
+                    <blockquote class="mbr-fonts-style display-7">&ldquo;Thank you very much my dear brother. You&rsquo;re doing God&rsquo;s work. Can&rsquo;t thank you enough.&rdquo;</blockquote>
+                    <figcaption>Dixon D.</figcaption>
                 </figure>
 
                 <figure class="quote">
@@ -235,10 +276,7 @@
                     <figcaption>Arnald S.</figcaption>
                 </figure>
 
-                <figure class="quote">
-                    <blockquote class="mbr-fonts-style display-7">&ldquo;As the Head of Data Science at HeadsUp, I worked closely with George in his capacity as a consultant via Hayward Data Science on several projects&hellip; George used and extended our machine learning systems to implement solutions for clients, writing complex SQL and Python to get the job done. We also worked together as Data Scientists at Meta for two years&hellip; In addition to his technical skills, George brings several other essential qualities to the table. He is incredibly detail-oriented, ensuring that every project he works on is completed to the highest standards. He is an excellent communicator and collaborator, always willing to share his ideas and work with others to achieve a common goal. He is also highly reliable and always meets his deadlines or gives transparent &amp; early updates if they will not be met. I would also like to highlight George&rsquo;s integrity. He has an iron commitment to honesty and transparency. I trust him deeply&hellip;&rdquo;</blockquote>
-                    <figcaption>Ross B.</figcaption>
-                </figure>
+                <button type="button" class="quotes-toggle" id="quotes-toggle" aria-expanded="false" hidden><span class="qt-sign" aria-hidden="true">+</span><span class="qt-label">See more</span></button>
             </div>
 
             <!-- RIGHT: case studies -->
@@ -246,31 +284,31 @@
                 <h2 class="col-heading mbr-fonts-style">Case Studies</h2>
 
                 <!-- Case 1 -->
-                <div class="card-wrapper">
+                <div class="card-wrapper case-card">
                     <div class="card-box">
                         <div class="top-line pb-3">
                             <h4 class="card-title mbr-fonts-style display-5">Teaching Students to Analyze Data, for Free: Mr. Hayward's Weight</h4>
                             <p class="mbr-text card-title cost mbr-fonts-style m-0 display-2">1</p>
                         </div>
                         <div class="bottom-line case-body">
-                            <a class="teacher-photo" href="summit2026_2027/2026-11-12-what-is-data-science/" target="_blank" data-hds-item="mentor_summit_deck_photo" aria-label="Open the What's Data Science? presentation">
+                            <a class="teacher-photo" href="summit2026_2027/2026-11-12-what-is-data-science/" target="_blank" rel="noopener" data-hds-item="mentor_summit_deck_photo" aria-label="Open the What's Data Science? presentation">
                                 <img src="assets/images/g-background-6-2000x1500.jpeg" alt="Mr. Hayward smiling">
                             </a>
                             <p class="mbr-text mbr-fonts-style display-7">I launched a data science program at North Star Academy's Summit program (Uncommon Schools, Newark, New Jersey) that, at no cost to students, teaches high school seniors how to analyze data and communicate about it like professionals. Everything in the classroom runs on totally free tools, and the data is real: years of my own daily weigh-ins, a.k.a. <em>Mr. Hayward's Weight</em>.</p>
                             <p class="mbr-text mbr-fonts-style display-7 case-result">Every student in the first class finished a final project. Several used that work in their college applications, including one who came off the waitlist and into Princeton.</p>
                             <ul class="case-links mbr-fonts-style display-7">
-                                <li><i class="fa-solid fa-envelope-open-text"></i><a href="assets/files/GH%20LOR.pdf" target="_blank" data-hds-item="mentor_summit_letter">Read the school's account of it</a> (letter from the Summit director)</li>
-                                <li><i class="fa-solid fa-person-chalkboard"></i><a href="summit2026_2027/2026-11-12-what-is-data-science/" target="_blank" data-hds-item="mentor_summit_deck_2026">See the presentation: &ldquo;What's Data Science?&rdquo;</a> (interactive, 2026)</li>
-                                <li><i class="fa-solid fa-pen-nib"></i><a href="assets/files/Hayward,%20George%20JJTA_Writing%20Your%20Personal%20Statement_Final.pdf" target="_blank" data-hds-item="mentor_othello_deck_2019">See my 2019 talk to students: &ldquo;Writing Your Personal Statement&rdquo;</a></li>
-                                <li><i class="fa-solid fa-weight-scale"></i><a href="summit2026_2027/data.html" target="_blank" data-hds-item="mentor_summit_weight_data">Open the Mr. Hayward's Weight data</a> (2,001 daily rows, free to use)</li>
-                                <li><i class="fa-solid fa-book-open"></i><a href="summit2026_2027/syllabus.pdf" target="_blank" data-hds-item="mentor_summit_syllabus">Read the syllabus</a></li>
+                                <li><i class="fa-solid fa-envelope-open-text"></i><a href="assets/files/GH%20LOR.pdf" target="_blank" rel="noopener" data-hds-item="mentor_summit_letter">Read the school's account of it</a> (letter from the Summit director)</li>
+                                <li><i class="fa-solid fa-person-chalkboard"></i><a href="summit2026_2027/2026-11-12-what-is-data-science/" target="_blank" rel="noopener" data-hds-item="mentor_summit_deck_2026">See the presentation: &ldquo;What's Data Science?&rdquo;</a> (interactive, 2026)</li>
+                                <li><i class="fa-solid fa-pen-nib"></i><a href="assets/files/Hayward,%20George%20JJTA_Writing%20Your%20Personal%20Statement_Final.pdf" target="_blank" rel="noopener" data-hds-item="mentor_othello_deck_2019">See my 2019 talk to students: &ldquo;Writing Your Personal Statement&rdquo;</a></li>
+                                <li><i class="fa-solid fa-weight-scale"></i><a href="summit2026_2027/data.html" target="_blank" rel="noopener" data-hds-item="mentor_summit_weight_data">Open the Mr. Hayward's Weight data</a> (2,001 daily rows, free to use)</li>
+                                <li><i class="fa-solid fa-book-open"></i><a href="summit2026_2027/syllabus.pdf" target="_blank" rel="noopener" data-hds-item="mentor_summit_syllabus">Read the syllabus</a></li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
                 <!-- Case 2 -->
-                <div class="card-wrapper">
+                <div class="card-wrapper case-card">
                     <div class="card-box">
                         <div class="top-line pb-3">
                             <h4 class="card-title mbr-fonts-style display-5">Helping a Business Pick Where to Open Its Next Location</h4>
@@ -280,14 +318,14 @@
                             <p class="mbr-text mbr-fonts-style display-7">Revive Med Spa, a leading California med spa with 11 locations, wanted to use data to choose new sites and new markets. I built predictive statistical models of what drives how quickly a new location ramps up, used regularization to get sound predictions from a small sample, and visualized the demographics around each spa.</p>
                             <p class="mbr-text mbr-fonts-style display-7 case-result">I also engineered a web app so the team can keep running the analysis on their own, with no code.</p>
                             <ul class="case-links mbr-fonts-style display-7">
-                                <li><i class="fa-solid fa-envelope-open-text"></i><a href="assets/files/public/revive/Hayward%20Data%20Science%20-%20Client%20Recommendation.pdf" target="_blank" data-hds-item="mentor_revive_letter">Read the Co-CEO's recommendation letter</a></li>
+                                <li><i class="fa-solid fa-envelope-open-text"></i><a href="assets/files/public/revive/Hayward%20Data%20Science%20-%20Client%20Recommendation.pdf" target="_blank" rel="noopener" data-hds-item="mentor_revive_letter">Read the Co-CEO's recommendation letter</a></li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
                 <!-- Case 3 -->
-                <div class="card-wrapper">
+                <div class="card-wrapper case-card">
                     <div class="card-box">
                         <div class="top-line pb-3">
                             <h4 class="card-title mbr-fonts-style display-5">Helping a Startup (Since Acquired) Build Its Free-to-Paid Machine Learning Model</h4>
@@ -296,13 +334,13 @@
                         <div class="bottom-line case-body">
                             <p class="mbr-text mbr-fonts-style display-7">HeadsUp helps sales and marketing teams find revenue opportunities among existing and prospective customers. As a consultant, I used and extended its machine learning systems, in complex SQL and Python, to pick out which free users were most likely to become paying customers, and implemented those solutions for its clients.</p>
                             <ul class="case-links mbr-fonts-style display-7">
-                                <li><i class="fa-solid fa-envelope-open-text"></i><a href="assets/files/public/headsup/Hayward%20Data%20Science%20-%20Client%20Recommendation.pdf" target="_blank" data-hds-item="mentor_headsup_letter">Read the Head of Data Science's recommendation letter</a></li>
+                                <li><i class="fa-solid fa-envelope-open-text"></i><a href="assets/files/public/headsup/Hayward%20Data%20Science%20-%20Client%20Recommendation.pdf" target="_blank" rel="noopener" data-hds-item="mentor_headsup_letter">Read the Head of Data Science's recommendation letter</a></li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
-                <div class="card-wrapper">
+                <div class="card-wrapper cta-wrap">
                     <div class="card-box">
                         <p class="mbr-text mbr-fonts-style display-5 mentor-cta">Want help like this? <a href="https://go.haywarddatascience.com/contact" target="_blank">Say hi.</a></p>
                     </div>
@@ -322,6 +360,59 @@
   <script src="assets/dropdown/js/navbar-dropdown.js"></script>
   <script src="assets/touchswipe/jquery.touch-swipe.min.js"></script>
   <script src="assets/theme/js/script.js"></script>
+  <script>
+  (function(){
+    var col=document.querySelector('[data-hds-placement="testimonials"]'),
+        btn=document.getElementById('quotes-toggle'),
+        cards=document.querySelectorAll('.mentor-page .case-card');
+    if(!col||!btn||!cards.length) return;
+    var MOBILE_KEEP=3,
+        quotes=[].slice.call(col.querySelectorAll('.quote')),
+        mq=window.matchMedia('(min-width: 992px)'), open=false, t;
+    var hiddenSet=[];
+    function fit(){
+      if(open) return;
+      quotes.forEach(function(q){q.hidden=false;q.classList.remove('is-revealed');});
+      btn.hidden=false;
+      var show;
+      if(mq.matches){
+        // Fill the column down to the bottom of the last case-study card, strongest first,
+        // skipping any quote too long for the space left.
+        var limit=cards[cards.length-1].getBoundingClientRect().bottom-btn.offsetHeight,
+            used=quotes[0].getBoundingClientRect().top;
+        show=quotes.map(function(q,i){
+          var h=q.getBoundingClientRect().height;
+          if(i<2||used+h<=limit){used+=h;return true;}
+          return false;
+        });
+      } else {
+        show=quotes.map(function(q,i){return i<MOBILE_KEEP;});
+      }
+      hiddenSet=quotes.filter(function(q,i){return !show[i];});
+      if(hiddenSet.length<2) hiddenSet=[];
+      quotes.forEach(function(q){q.hidden=hiddenSet.indexOf(q)>-1;});
+      btn.hidden=!hiddenSet.length;
+      btn.querySelector('.qt-label').textContent='See '+hiddenSet.length+' more';
+      btn.querySelector('.qt-sign').textContent='+';
+      btn.setAttribute('aria-expanded','false');
+    }
+    btn.addEventListener('click',function(){
+      open=!open;
+      if(open){
+        hiddenSet.forEach(function(q){q.hidden=false;q.classList.add('is-revealed');});
+        btn.setAttribute('aria-expanded','true');
+        btn.querySelector('.qt-label').textContent='Show fewer';
+        btn.querySelector('.qt-sign').textContent='−';
+        var f=hiddenSet[0]; if(f){f.tabIndex=-1;f.focus({preventScroll:true});}
+      } else { fit(); btn.scrollIntoView({block:'center'}); btn.focus({preventScroll:true}); }
+      if(window.hdsTrack) window.hdsTrack('Portfolio Item Clicked', open?'mentor_quotes_see_more':'mentor_quotes_show_fewer', 'testimonials');
+    });
+    window.addEventListener('load',fit);
+    window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,150);});
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
+  })();
+  </script>
   
   
 </body>
