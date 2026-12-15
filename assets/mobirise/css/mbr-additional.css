@@ -2269,3 +2269,16 @@ body {
     background-image: url("../../../assets/images/g-background-mobile.jpg");
   }
 }
+
+/* Nav logo on dark backgrounds (phone dark mode): a clean white circle
+   instead of a ragged white box behind the cutout portrait. */
+@media (prefers-color-scheme: dark) {
+  .navbar-logo img {
+    background-color: #fff !important;
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1;
+    width: auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
