@@ -80,7 +80,7 @@
     .mentor-page .quote:first-of-type blockquote { font-size: 1.1rem; }
     .mentor-page .quote:focus { outline: none; }
     @media (min-width: 992px) { .mentor-page [data-hds-placement="testimonials"] { padding-right: 2.5rem; } }
-    .cid-rzuTPcfRXF.mentor-page .case-card { background: rgba(20,157,204,var(--tint-a)); border: 0; border-radius: 14px; box-shadow: none; margin: 0 0 1.25rem; }
+    .cid-rzuTPcfRXF.mentor-page .case-card { background: rgba(20,157,204,var(--tint-a)); border: 1.5px solid #149dcc; border-radius: 14px; box-shadow: none; margin: 0 0 1.25rem; }
     .cid-rzuTPcfRXF.mentor-page .case-card .card-box { padding: 1.6rem 1.6rem 1.7rem; }
     .mentor-page .case-card .top-line { align-items: flex-start; gap: 1rem; padding-bottom: .9rem !important; }
     .cid-rzuTPcfRXF.mentor-page .case-card h4 { width: auto; flex: 1 1 auto; line-height: 1.25; }
@@ -96,11 +96,19 @@
     .mentor-page .cta-wrap .card-box { padding: .6rem 0 0; }
     .mentor-page .case-logo { margin: 0 0 1.1rem; line-height: 0; }
     .mentor-page .case-logo, .mentor-page .case-logo img { background: transparent !important; background-color: transparent !important; box-shadow: none !important; }
-    /* When a phone's dark mode has darkened the page (detected by the script at the end of the page),
-       trace each logo with a thin white outline so dark lettering stays readable on the dark card. */
+    /* Two copies of each logo: the plain one on a light page, the white-outlined one on a dark page.
+       "Dark" is either the painted page background (script at the end of the page) or a touch device set to
+       dark mode. Not plain prefers-color-scheme: a Mac in dark mode still shows this page white. */
     .mentor-page .case-logo img { display: block; width: auto; max-width: 100%; height: 40px; object-fit: contain; object-position: left center; }
     .mentor-page .case-logo.h-revive img { height: 52px; }
     .mentor-page .case-logo.h-headsup img { height: 42px; }
+    .mentor-page .case-logo img.logo-dark { display: none; }
+    html.hds-bg-dark .mentor-page .case-logo img.logo-light { display: none; }
+    html.hds-bg-dark .mentor-page .case-logo img.logo-dark { display: block; }
+    @media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+      .mentor-page .case-logo img.logo-light { display: none; }
+      .mentor-page .case-logo img.logo-dark { display: block; }
+    }
     @media (max-width: 575px) { .mentor-page .case-logo img { height: 34px; } .mentor-page .case-logo.h-revive img { height: 44px; } .mentor-page .case-logo.h-headsup img { height: 36px; } }
     .mentor-page .quote[hidden], .mentor-page .quotes-toggle[hidden] { display: none; }
     .mentor-page .quotes-toggle { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid #efefef; padding: 1.1rem 0; cursor: pointer; font-family: 'Special Elite', monospace; font-size: 1.15rem; line-height: 1.2; color: #232323; }
@@ -297,7 +305,7 @@
                 <!-- Case 1 -->
                 <div class="card-wrapper case-card">
                     <div class="card-box">
-                        <div class="case-logo h-summit"><img src="assets/images/mentor/logo-uncommon-north-star-outlined-thin.png" alt="Uncommon Schools North Star Academy logo" width="913" height="135"></div>
+                        <div class="case-logo h-summit"><img class="logo-light" src="assets/images/mentor/logo-uncommon-north-star.png" alt="Uncommon Schools North Star Academy logo" width="903" height="125"><img class="logo-dark" src="assets/images/mentor/logo-uncommon-north-star-outlined-thin.png" alt="Uncommon Schools North Star Academy logo" width="913" height="135"></div>
                         <div class="top-line pb-3">
                             <h4 class="card-title mbr-fonts-style display-5">Teaching Students to Analyze Data, for Free: Mr. Hayward's Weight</h4>
                             <p class="mbr-text card-title cost mbr-fonts-style m-0 display-2">1</p>
@@ -322,7 +330,7 @@
                 <!-- Case 2 -->
                 <div class="card-wrapper case-card">
                     <div class="card-box">
-                        <div class="case-logo h-revive"><img src="assets/images/mentor/logo-revive-med-spa-outlined-thin.png" alt="Revive Med Spa logo" width="683" height="210"></div>
+                        <div class="case-logo h-revive"><img class="logo-light" src="assets/images/mentor/logo-revive-med-spa.png" alt="Revive Med Spa logo" width="673" height="200"><img class="logo-dark" src="assets/images/mentor/logo-revive-med-spa-outlined-thin.png" alt="Revive Med Spa logo" width="683" height="210"></div>
                         <div class="top-line pb-3">
                             <h4 class="card-title mbr-fonts-style display-5">Helping a Business Pick Where to Open Its Next Location</h4>
                             <p class="mbr-text card-title cost mbr-fonts-style m-0 display-2">2</p>
@@ -340,7 +348,7 @@
                 <!-- Case 3 -->
                 <div class="card-wrapper case-card">
                     <div class="card-box">
-                        <div class="case-logo h-headsup"><img src="assets/images/mentor/logo-headsup-outlined-thin.png" alt="HeadsUp logo" width="136" height="135"></div>
+                        <div class="case-logo h-headsup"><img class="logo-light" src="assets/images/mentor/logo-headsup.png" alt="HeadsUp logo" width="126" height="125"><img class="logo-dark" src="assets/images/mentor/logo-headsup-outlined-thin.png" alt="HeadsUp logo" width="136" height="135"></div>
                         <div class="top-line pb-3">
                             <h4 class="card-title mbr-fonts-style display-5">Helping a Startup (Since Acquired) Build Its Free-to-Paid Machine Learning Model</h4>
                             <p class="mbr-text card-title cost mbr-fonts-style m-0 display-2">3</p>
