@@ -2270,15 +2270,10 @@ body {
   }
 }
 
-/* Nav logo on dark backgrounds (phone dark mode): a clean white circle
-   instead of a ragged white box behind the cutout portrait. */
-@media (prefers-color-scheme: dark) {
-  .navbar-logo img {
-    background-color: #fff !important;
-    border-radius: 50% !important;
-    aspect-ratio: 1 / 1;
-    width: auto;
-    object-fit: cover;
-    object-position: center top;
-  }
+/* Nav logo: never draw a backing box behind the cutout portrait. */
+.navbar-logo img,
+.navbar-logo a {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
