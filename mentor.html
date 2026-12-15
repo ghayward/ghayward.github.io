@@ -435,7 +435,17 @@
 /* The site has no dark design; some phone browsers darken it themselves. Detect that by reading the
    colour actually painted behind the page (the stylesheet says white) and flag it for the logo outline. */
 (function () {
+  // Chrome's auto dark theme leaves computed page colors alone, but turns a light-scheme "canvas" non-white.
+  function chromeAutoDark() {
+    var d = document.createElement('div');
+    d.style.cssText = 'display:none;background-color:canvas;color-scheme:light';
+    document.body.appendChild(d);
+    var bg = getComputedStyle(d).backgroundColor;
+    document.body.removeChild(d);
+    return /^rgb/.test(bg) && bg !== 'rgb(255, 255, 255)';
+  }
   function check() {
+    if (chromeAutoDark()) { document.documentElement.classList.add('hds-bg-dark'); return; }
     var el = document.querySelector('.mentor-page') || document.body;
     var m = /rgba?\(([^)]+)\)/.exec(getComputedStyle(el).backgroundColor || '');
     if (!m) return;
