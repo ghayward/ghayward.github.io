@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Viewer with Favicon</title>
+    <title>George Hayward - Resume</title>
     <link rel="shortcut icon" href="assets/images/hayward-logo-nobackground-gradientfade-198x198.png" type="image/x-icon">
     <link rel="icon" type="image/png" sizes="192x192" href="https://www.haywarddatascience.com/assets/hayward_favicon_192.png">
     <style>
@@ -24,6 +24,20 @@
   <script defer src="assets/analytics/hayward-analytics.js"></script>
 </head>
 <body>
+    <!-- Phones and tablets cannot show a PDF inside a frame properly (they draw one cropped,
+         unscaled page), so send them straight to the PDF, which opens in the phone's own viewer.
+         Desktop keeps the framed view. -->
+    <script>
+      (function () {
+        var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        var small = Math.min(window.screen.width, window.screen.height) < 820;
+        if (touch || small) {
+          window.addEventListener('load', function () {
+            setTimeout(function () { window.location.replace('assets/files/Hayward,%20George%20-%20Resume.pdf'); }, 250);
+          });
+        }
+      })();
+    </script>
     <iframe src="assets/files/Hayward, George - Resume.pdf"></iframe>
 </body>
 </html>
