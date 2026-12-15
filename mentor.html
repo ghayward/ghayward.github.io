@@ -96,6 +96,9 @@
     .mentor-page .cta-wrap .card-box { padding: .6rem 0 0; }
     .mentor-page .case-logo { margin: 0 0 1.1rem; line-height: 0; }
     .mentor-page .case-logo, .mentor-page .case-logo img { background: transparent !important; background-color: transparent !important; box-shadow: none !important; }
+    /* When a phone's dark mode has darkened the page (detected by the script at the end of the page),
+       trace each logo with a thin white outline so dark lettering stays readable on the dark card. */
+    html.hds-bg-dark .mentor-page .case-logo img { filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
     .mentor-page .case-logo img { display: block; width: auto; max-width: 100%; height: 40px; object-fit: contain; object-position: left center; }
     .mentor-page .case-logo.h-revive img { height: 52px; }
     .mentor-page .case-logo.h-headsup img { height: 42px; }
@@ -421,5 +424,23 @@
   </script>
   
   
+<script>
+/* The site has no dark design; some phone browsers darken it themselves. Detect that by reading the
+   colour actually painted behind the page (the stylesheet says white) and flag it for the logo outline. */
+(function () {
+  function check() {
+    var el = document.querySelector('.mentor-page') || document.body;
+    var m = /rgba?\(([^)]+)\)/.exec(getComputedStyle(el).backgroundColor || '');
+    if (!m) return;
+    var c = m[1].split(',').map(parseFloat);
+    if (c.length > 3 && c[3] === 0) return;
+    var lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+    document.documentElement.classList.toggle('hds-bg-dark', lum < 0.4);
+  }
+  check();
+  window.addEventListener('load', check);
+  [300, 1000, 2500].forEach(function (t) { setTimeout(check, t); });
+})();
+</script>
 </body>
 </html>
